@@ -1,0 +1,16 @@
+# Node.js
+frontend/node_modules/
+frontend/build/
+
+# Python
+backend/__pycache__/
+backend/venv/
+*.pyc
+
+# 数据库与输出
+backend/database/yunmeng.db
+backend/output/*.png
+
+# 环境变量与系统文件
+.DS_Store
+.env
