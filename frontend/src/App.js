@@ -1,6 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react'; // 【修改1】引入 useState
 import { Layout, Menu, ConfigProvider } from 'antd';
+
+// 引入组件
 import GenerationPanel from './views/GenerationPanel';
+import StabilityPanel from './views/StabilityPanel'; 
+
 import './App.css';
 
 const { Header, Content, Footer } = Layout;
@@ -14,6 +18,28 @@ const themeConfig = {
 };
 
 function App() {
+  // 定义状态，默认显示 '1' (纹样生成)
+  const [currentKey, setCurrentKey] = useState('1');
+
+  // 菜单点击处理函数
+  const handleMenuClick = (e) => {
+    setCurrentKey(e.key);
+  };
+
+  // 渲染函数：根据当前 Key 决定渲染哪个组件
+  const renderContent = () => {
+    switch (currentKey) {
+      case '1':
+        return <GenerationPanel />;
+      case '2':
+        return <StabilityPanel />;
+      case '3':
+        return <div style={{ textAlign: 'center', padding: 50, color: '#aaa' }}>结果分析模块正在开发中...</div>;
+      default:
+        return <GenerationPanel />;
+    }
+  };
+
   return (
     <ConfigProvider theme={themeConfig}>
       <Layout className="layout" style={{ minHeight: '100vh' }}>
@@ -24,7 +50,10 @@ function App() {
           <Menu
             theme="dark"
             mode="horizontal"
-            defaultSelectedKeys={['2']}
+            // 绑定当前选中的 Key
+            selectedKeys={[currentKey]}
+            // 绑定点击事件
+            onClick={handleMenuClick}
             items={[
               { key: '1', label: '纹样生成' },
               { key: '2', label: '稳定性控制' },
@@ -34,8 +63,7 @@ function App() {
         </Header>
         <Content style={{ padding: '0 50px', marginTop: '24px' }}>
           <div className="site-layout-content">
-            {/* 目前直接显示生成面板，后续可根据 Menu 的 key 做路由切换 */}
-            <GenerationPanel />
+            {renderContent()}
           </div>
         </Content>
         <Footer style={{ textAlign: 'center' }}>

@@ -12,22 +12,15 @@ def init_db():
         CREATE TABLE IF NOT EXISTS history (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             seed INTEGER,
-            params_json TEXT,      -- 存储所有输入的 JSON 字符串
-            img_path TEXT,         -- 生成图片的本地路径
-            stability_score REAL,  -- 预留稳定性评分字段 [cite: 12]
+            params TEXT,      -- 存储所有输入的 JSON 字符串
+            img_base64 TEXT,         -- 生成图片的本地路径
+            symmetry_score REAL,   -- 对称性评分字段
+            fid_score REAL,        -- 稳定性评分字段
             created_at DATETIME DEFAULT CURRENT_TIMESTAMP
         )
     ''')
     conn.commit()
     conn.close()
 
-def save_record(seed, params, img_path, score=0.0):
-    """保存一次生成记录"""
-    conn = sqlite3.connect(Config.DATABASE_PATH)
-    cursor = conn.cursor()
-    cursor.execute(
-        "INSERT INTO history (seed, params_json, img_path, stability_score) VALUES (?, ?, ?, ?)",
-        (seed, json.dumps(params), img_path, score)
-    )
-    conn.commit()
-    conn.close()
+if __name__ == '__main__':
+    init_db()
