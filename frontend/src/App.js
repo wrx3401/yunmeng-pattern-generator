@@ -4,6 +4,7 @@ import { Layout, Menu, ConfigProvider } from 'antd';
 // 引入组件
 import GenerationPanel from './views/GenerationPanel';
 import StabilityPanel from './views/StabilityPanel'; 
+import AnalysisPanel from './views/AnalysisPanel';
 
 import './App.css';
 
@@ -34,9 +35,7 @@ function App() {
       case '2':
         return <StabilityPanel />;
       case '3':
-        return <div style={{ textAlign: 'center', padding: 50, color: '#aaa' }}>结果分析模块正在开发中...</div>;
-      default:
-        return <GenerationPanel />;
+        return <AnalysisPanel />;
     }
   };
 

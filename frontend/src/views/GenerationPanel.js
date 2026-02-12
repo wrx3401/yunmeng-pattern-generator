@@ -15,9 +15,9 @@ const GenerationPanel = () => {
         style_intensity: 80,
         density: 60,
         symmetry: 70,
-        color: '朱砂红',
+        color: '水墨黑',
         material: '青铜器',
-        steps: 50,
+        steps: 25,
         seed: -1
     });
 
@@ -58,8 +58,8 @@ const GenerationPanel = () => {
                     <Card title={<span><BgColorsOutlined /> 文化语义</span>} size="small">
                         <Text strong>颜色方案</Text>
                         <Select style={{ width: '100%', marginTop: 8, marginBottom: 16 }} value={params.color} onChange={v => setParams({...params, color: v})}>
+                            <Option value="水墨黑"><Tag color="#191b1be8">水墨黑</Tag></Option>
                             <Option value="朱砂红"><Tag color="#B22222">朱砂红</Tag></Option>
-                            <Option value="青黛蓝"><Tag color="#2F4F4F">青黛蓝</Tag></Option>
                             <Option value="赭石色"><Tag color="#A0522D">赭石色</Tag></Option>
                             <Option value="米白色"><Tag color="#F5F5DC" style={{color:'#666'}}>米白色</Tag></Option>
                             <Option value="明黄色"><Tag color="#FFD700" style={{color:'#000'}}>明黄色</Tag></Option>
@@ -70,6 +70,7 @@ const GenerationPanel = () => {
                             <Option value="绢布">绢布</Option>
                             <Option value="陶器">陶器</Option>
                             <Option value="漆器">漆器</Option>
+                            <Option value="玉石">玉石</Option>
                         </Select>
                     </Card>
 
@@ -140,7 +141,7 @@ const GenerationPanel = () => {
                         {loading ? (
                             <div style={{ textAlign: 'center' }}>
                                 <Spin size="large" />
-                                <p style={{ marginTop: '20px', color: '#999' }}>正在驱动模型运算，预计响应时间 3-5 秒...</p>
+                                <p style={{ marginTop: '20px', color: '#999' }}>正在驱动模型运算...</p>
                             </div>
                         ) : imgUrl ? (
                             <div style={{ textAlign: 'center' }}>

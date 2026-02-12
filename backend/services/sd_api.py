@@ -10,31 +10,31 @@ class SDService:
     def _build_prompt(self, params):
         """将前端参数映射为 Prompt 提示词"""
         # 1. 定义 LoRA 名称和权重 (请替换为你实际的文件名)
-        lora_name = "conewloha04_old2" 
+        lora_name = "yunmeng_cloud" 
         lora_weight = 0.8
         
         # 2. 基础提示词中加入 LoRA 触发语法
-        # 注意：很多 LoRA 还有自己的触发词（Trigger Word），比如卷云纹 "featuring flowers and clouds"
         base_prompt = (
-            f"<lora:{lora_name}:{lora_weight}>, (featuring flowers and clouds:1.5), "
-            "ancient motif, flat design, symmetrical, traditional chinese art"
+            f"<lora:{lora_name}:{lora_weight}>, "
+            "ancient motif, flat design, dynamic flow, traditional chinese art"
         )
         
         # 颜色映射
         color_tags = {
-            "朱砂红": "cinnabar red, mineral colors",
-            "青黛蓝": "cyan-blue, indigo tones",
-            "赭石色": "ochre, earthy traditional palette",
-            "米白色": "off-white, ancient paper texture",
-            "明黄色": "bright yellow, imperial gold tones, mineral yellow pigments, vibrant ochre"
+            "水墨黑": "monochrome, greyscale, ink black, carbon black, high contrast", # 对应拓片和墨迹线稿
+            "朱砂红": "cinnabar red, traditional red lacquer color, mineral pigment", # 对应漆器和服饰主色
+            "赭石色": "ochre, earthy brown, ancient pottery pigment",             # 对应陶器和古旧纸张
+            "米白色": "off-white, ancient paper texture, weathered parchment",     # 对应背景色
+            "明黄色": "bright yellow, imperial gold, vibrant golden silk thread"    # 专门对应皇家服饰
         }
         
         # 材质映射
         material_tags = {
-            "青铜器": "oxidized bronze, green patina, metallic luster, ancient vessel surface",
-            "绢布": "raw silk texture, textile weave, weathered fabric",
-            "陶器": "terracotta, unglazed clay, rough earthy texture",
-            "漆器": "traditional chinese lacquerware texture, polished red and black lacquer, high gloss surface, smooth oily luster, ancient lacquer vessel"
+            "青铜器": "bronze tripod ding pattern, antique bronze texture",
+            "绢布": "imperial embroidery, silk fabric texture, raised thread, gold brocade, textile weave",
+            "陶器": "terracotta texture, unglazed clay, earthen pottery surface, matte finish, wadang",
+            "漆器": "lacquer painting, lacquerware pattern, lacquer box motif, smooth oily luster, red and black aesthetic, reflective surface",
+            "玉石":"jade disk, jade carving texture, jade carving, stone relief style"
         }
 
         # 拼接提示词
@@ -52,6 +52,7 @@ class SDService:
             "prompt": self._build_prompt(params),
             # 增加极其严格的负面提示词，排除动漫风格
             "negative_prompt": "easynegative, (anime:1.2), (illustration:1.2), (cartoon:1.2), (2d:1.2), girl, person, human, face, character, (sketch:1.2)",
+            
             "steps": params.get('steps', Config.DEFAULT_PARAMS['steps']),
             "sampler_name": params.get('sampler', Config.DEFAULT_PARAMS['sampler_name']),
             "seed": params.get('seed', -1), # -1 代表随机种子
@@ -59,6 +60,7 @@ class SDService:
             "width": 512,
             "height": 512,
             "override_settings": {
+            
             "sd_model_checkpoint": "sd1.5\anything-v5.safetensors [7f96a1a9ca]", 
             "sd_vae": "animevae.pt" # 或者设为 None
         }
